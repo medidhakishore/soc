@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNR Enquiry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 400;
+            color: #e0e0e0;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        input {
+            background: #ffffff;
+            color: #333;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(30, 60, 114, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #0072ff, #00c6ff);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .error {
+            color: #ff6b6b;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Check PNR Status</h1>
+        <form id="pnrForm">
+            <label for="pnr">Enter PNR Number</label>
+            <input type="text" id="pnr" required placeholder="Enter your PNR number" maxlength="10">
+            <div id="error" class="error"></div>
+            <button type="submit">Check Status</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('pnrForm');
+        const pnrInput = document.getElementById('pnr');
+        const errorDiv = document.getElementById('error');
+
+        // Real-time validation for PNR number (must be exactly 10 digits)
+        pnrInput.addEventListener('input', () => {
+            const pnr = pnrInput.value;
+            if (!/^\d{0,10}$/.test(pnr)) {
+                errorDiv.textContent = "PNR must contain only numbers.";
+            } else if (pnr.length !== 10) {
+                errorDiv.textContent = "PNR should be exactly 10 digits.";
+            } else {
+                errorDiv.textContent = "";
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pnr = pnrInput.value;
+            if (pnr.length === 10) {
+                alert(`Checking status for PNR: ${pnr}`);
+                // Placeholder for real API call
+            } else {
+                errorDiv.textContent = "Please enter a valid 10-digit PNR number.";
+            }
+        });
+    </script>
+</body>
+</html>

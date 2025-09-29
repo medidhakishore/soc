@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Train Tracking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(270deg, #1e3c72, #2a5298);
+            background-size: 400% 400%;
+            animation: gradientAnimation 10s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: floatEffect 3s ease-in-out infinite;
+        }
+
+        @keyframes floatEffect {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+
+        button {
+            background-color: #ffcc00;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        button:hover {
+            background: #ffdb4d;
+            transform: scale(1.05);
+        }
+
+        .speedometer {
+            margin: 20px auto;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#ffcc00 0% 25%, #2a5298 25% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .speedometer span {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .notification {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            color: #333;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📡 Live Train Tracking</h1>
+        <form id="tracking-form">
+            <label for="train-live">Enter Train Number</label>
+            <input type="text" id="train-live" required placeholder="Enter Train No">
+            <button type="submit">Track Train</button>
+        </form>
+
+        <div class="speedometer" id="speed-display">
+            <span>0 km/h</span>
+        </div>
+
+        <button id="notify-btn">Send Arrival Notification</button>
+        <div id="notification-area"></div>
+    </div>
+
+    <script>
+        document.getElementById('tracking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let speed = Math.floor(Math.random() * 150) + 1; // Random speed for demo
+            document.querySelector('#speed-display span').innerText = `${speed} km/h`;
+        });
+
+        document.getElementById('notify-btn').addEventListener('click', function() {
+            const notificationArea = document.getElementById('notification-area');
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerText = '🚂 Train is approaching your station!';
+            notificationArea.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

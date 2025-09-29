@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Ticket Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('train-station.jpg') no-repeat center center/cover;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffcc00;
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 100px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #333;
+            font-weight: bold;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #ffcc00;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Express Rail</h1>
+        <div class="sound-toggle" onclick="toggleSound()">
+            <i id="sound-icon" class="fas fa-volume-up"></i>
+        </div>
+    </nav>
+
+    <!-- Train Horn Sound -->
+    <audio id="train-sound" autoplay loop>
+        <source src="train-horn.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h2>Book Your Journey</h2>
+        <form action="payment.html">
+            <label for="from">Starting Point</label>
+            <input type="text" id="from" placeholder="Enter starting location" required>
+
+            <label for="to">Destination</label>
+            <input type="text" id="to" placeholder="Enter destination" required>
+
+            <label for="date">Travel Date</label>
+            <input type="date" id="date" required min="" >
+
+            <label for="class">Travel Class</label>
+            <select id="class">
+                <option value="AC 3TIER">AC 3 Tier</option>
+                <option value="AC 2TIER">AC 2 Tier</option>
+                <option value="SLEEPER">Sleeper</option>
+                <option value="GENERAL">General</option>
+            </select>
+
+            <button type="submit">Proceed to Payment</button>
+        </form>
+    </div>
+
+    <script>
+        // Restrict past dates
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+
+        // Sound control
+        const trainSound = document.getElementById('train-sound');
+        const soundIcon = document.getElementById('sound-icon');
+
+        function toggleSound() {
+            if (trainSound.muted) {
+                trainSound.muted = false;
+                soundIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            } else {
+                trainSound.muted = true;
+                soundIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            }
+        }
+    </script>
+
+</body>
+</html>

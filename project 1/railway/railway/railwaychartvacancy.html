@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Rail - Book Your Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 28px;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 28px;
+            color: #ffeb3b;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(2deg);
+            background: linear-gradient(135deg, #5b86e5, #36d1dc);
+        }
+
+        .vacancy-chart {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            color: #ffeb3b;
+        }
+
+        .vacancy-bar {
+            height: 20px;
+            background: #76ff03;
+            margin: 10px 0;
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>Express Rail</h1>
+    </nav>
+
+    <div class="container">
+        <h2>Book Your Journey</h2>
+        <form onsubmit="return updateVacancyChart()">
+            <input type="text" placeholder="Enter Starting Point" required>
+            <input type="text" placeholder="Enter Destination" required>
+            <input type="date" required>
+            <select>
+                <option value="AC 3 TIER">AC 3 Tier</option>
+                <option value="AC 2 TIER">AC 2 Tier</option>
+                <option value="SLEEPER">Sleeper</option>
+                <option value="GENERAL">General</option>
+            </select>
+            <button type="submit">Proceed to Payment</button>
+        </form>
+
+        <div class="vacancy-chart">
+            <h3>Vacancy Chart</h3>
+            <div>AC 3 Tier: <div class="vacancy-bar" id="ac3" style="width: 80%"></div></div>
+            <div>AC 2 Tier: <div class="vacancy-bar" id="ac2" style="width: 60%"></div></div>
+            <div>Sleeper: <div class="vacancy-bar" id="sleeper" style="width: 40%"></div></div>
+            <div>General: <div class="vacancy-bar" id="general" style="width: 20%"></div></div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamically update the vacancy chart
+        function updateVacancyChart() {
+            document.getElementById('ac3').style.width = Math.floor(Math.random() * 100) + '%';
+            document.getElementById('ac2').style.width = Math.floor(Math.random() * 100) + '%';
+            document.getElementById('sleeper').style.width = Math.floor(Math.random() * 100) + '%';
+            document.getElementById('general').style.width = Math.floor(Math.random() * 100) + '%';
+            alert('Vacancy chart updated based on current bookings!');
+            return false; // Prevent actual form submission for demo purposes
+        }
+    </script>
+
+</body>
+</html>

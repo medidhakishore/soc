@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your tickets easily with our online booking system.">
+    <meta name="theme-color" content="#4a90e2">
+    <title>Ticket Bookings</title>
+    <style>
+        /* Apply a Full-Screen Background Image */
+        body {
+            background: url('https://img.freepik.com/free-vector/travel-booking-app-concept_23-2148689407.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            margin: 0;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            backdrop-filter: brightness(0.85);
+        }
+
+        /* Headline Styling */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Logo Styling */
+        img {
+            margin: 15px 0;
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            animation: popIn 1.5s ease-in-out;
+        }
+
+        /* Button Container */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+            max-width: 300px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Button Styling */
+        .btn {
+            display: block;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button Hover & Active Effects */
+        .btn:hover {
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            transform: scale(1.05);
+        }
+        .btn:active {
+            background: linear-gradient(45deg, #c72e1b, #c52e49);
+            transform: scale(1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>WELCOME TO OUR BOOKING ZONE</h1>
+    <img src="https://img.freepik.com/premium-vector/vector-detailed-travel-logo-with-airplane_1086600-21.jpg" 
+         alt="Travel Booking Logo">
+    
+    <div class="btn-container">
+        <a href="signup.html" class="btn">SIGN UP</a>
+        <a href="file:///C:/Users/DELL/Desktop/project%201/log%20in.html" class="btn">LOGIN</a>
+        <a href="forgotpass.html" class="btn">FORGOT PASSWORD</a>
+    </div>
+
+</body>
+</html>
